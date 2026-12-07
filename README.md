@@ -72,3 +72,137 @@ More coming as I keep learning and experimenting.
 - Always learning something new
 - Enjoy building things end-to-end — frontend, backend, and the database underneath
 - Trying to write cleaner, more production-minded code over time
+
+```
+#include <iostream>
+using namespace std;
+
+const int MAX = 20;
+
+void display(int arr[], int n) {
+    cout << "Array: ";
+    for (int i = 0; i < n; i++)
+        cout << arr[i] << " ";
+    cout << endl;
+}
+
+int insertAt(int arr[], int n, int pos, int value) {
+    if (n >= MAX || pos < 0 || pos > n)
+        return n;
+    for (int i = n; i > pos; i--)
+        arr[i] = arr[i - 1];
+    arr[pos] = value;
+    return n + 1;
+}
+
+int deleteAt(int arr[], int n, int pos) {
+    if (pos < 0 || pos >= n)
+        return n;
+    for (int i = pos; i < n - 1; i++)
+        arr[i] = arr[i + 1];
+    return n - 1;
+}
+
+int linearSearch(int arr[], int n, int key) {
+    for (int i = 0; i < n; i++)
+        if (arr[i] == key)
+            return i;
+    return -1;
+}
+
+int main() {
+    int arr[MAX] = {10, 20, 30, 40, 50};
+    int n = 5;
+    display(arr, n);
+
+    n = insertAt(arr, n, 2, 25);
+    cout << "After inserting 25 at position 2" << endl;
+    display(arr, n);
+
+    n = deleteAt(arr, n, 4);
+    cout << "After deleting the element at position 4" << endl;
+    display(arr, n);
+
+    int index = linearSearch(arr, n, 30);
+    cout << "Element 30 found at index " << index << endl;
+
+    arr[1] = 99;
+    cout << "After updating index 1 to 99" << endl;
+    display(arr, n);
+
+    cout << "Time complexity: access O(1), search O(n), insert O(n), delete O(n)" << endl;
+    cout << "Space complexity: O(n)" << endl;
+    return 0;
+}
+```
+```
+#include <iostream>
+using namespace std;
+
+struct Node {
+    int data;
+    Node* next;
+};
+
+Node* insertBegin(Node* head, int value) {
+    return new Node{value, head};
+}
+
+Node* insertEnd(Node* head, int value) {
+    Node* node = new Node{value, nullptr};
+    if (head == nullptr)
+        return node;
+    Node* temp = head;
+    while (temp->next != nullptr)
+        temp = temp->next;
+    temp->next = node;
+    return head;
+}
+
+Node* deleteValue(Node* head, int value) {
+    if (head == nullptr)
+        return head;
+    if (head->data == value) {
+        Node* temp = head;
+        head = head->next;
+        delete temp;
+        return head;
+    }
+    Node* current = head;
+    while (current->next != nullptr && current->next->data != value)
+        current = current->next;
+    if (current->next != nullptr) {
+        Node* temp = current->next;
+        current->next = temp->next;
+        delete temp;
+    }
+    return head;
+}
+
+void traverse(Node* head) {
+    while (head != nullptr) {
+        cout << head->data << " -> ";
+        head = head->next;
+    }
+    cout << "NULL" << endl;
+}
+
+int main() {
+    Node* head = nullptr;
+    head = insertEnd(head, 10);
+    head = insertEnd(head, 20);
+    head = insertEnd(head, 30);
+    head = insertBegin(head, 5);
+    cout << "After insertions: ";
+    traverse(head);
+
+    head = deleteValue(head, 20);
+    cout << "After deleting 20: ";
+    traverse(head);
+
+    head = deleteValue(head, 5);
+    cout << "After deleting 5: ";
+    traverse(head);
+    return 0;
+}
+```
